@@ -1,5 +1,10 @@
-import { DashboardPageSkeleton } from "@/components/dashboard/dashboard-page-skeleton"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export default function AdminLoading() {
-  return <DashboardPageSkeleton />
+  return (
+    <div className="space-y-4">
+      <Skeleton className="h-28 rounded-2xl" />
+      <Skeleton className="h-64 rounded-2xl" />
+    </div>
+  )
 }

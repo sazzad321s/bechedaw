@@ -1,42 +1,64 @@
-import type { Metadata } from "next"
+"use client"
 
-import { TransactionsView } from "@/components/dashboard/transactions-view"
-import {
-  getTotalCollectedAmount,
-  getTransactions,
-} from "@/lib/api/transactions"
-import type { Transaction } from "@/types/transaction"
+import * as React from "react"
 
-export const metadata: Metadata = {
-  title: "Transactions — Beardoo",
-  description:
-    "Successful payments, recorded from verified Stripe confirmations.",
-}
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
+import { adminFetchTransactions } from "@/lib/api/marketplace"
+import type { PaymentRecord } from "@/types/marketplace"
 
-export default async function TransactionsPage() {
-  let transactions: Transaction[] = []
-  let totalCollected = 0
-  let error: string | null = null
+export default function AdminTransactionsPage() {
+  const [items, setItems] = React.useState<PaymentRecord[]>([])
+  const [loading, setLoading] = React.useState(true)
 
-  try {
-    const [loadedTransactions, loadedTotalCollected] = await Promise.all([
-      getTransactions(),
-      getTotalCollectedAmount(),
-    ])
-    transactions = loadedTransactions
-    totalCollected = loadedTotalCollected
-  } catch (loadError) {
-    error =
-      loadError instanceof Error
-        ? loadError.message
-        : "Could not load transactions. Please try again."
-  }
+  React.useEffect(() => {
+    adminFetchTransactions()
+      .then(setItems)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
+  if (loading) return <Skeleton className="h-64 rounded-2xl" />
 
   return (
-    <TransactionsView
-      transactions={transactions}
-      totalCollected={totalCollected}
-      error={error}
-    />
+    <Card>
+      <CardHeader>
+        <CardTitle>Payment Transactions</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {items.length === 0 ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">No transactions yet.</p>
+        ) : (
+          <div className="space-y-3">
+            {items.map((t) => (
+              <div
+                key={t._id}
+                className="flex flex-col justify-between gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center"
+              >
+                <div className="space-y-1">
+                  <p className="font-semibold">{t.listingTitle || "Marketplace Order"}</p>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    Tx: {t.transactionId || t.stripeSessionId || t._id}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Buyer: {t.buyerName} • Seller: {t.sellerName} • Method: {t.method}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-bold">৳{Number(t.amount).toLocaleString()}</span>
+                  <Badge
+                    variant={t.status === "paid" ? "default" : "secondary"}
+                    className="capitalize"
+                  >
+                    {t.status}
+                  </Badge>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }
