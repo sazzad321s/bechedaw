@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Loader2, ShoppingBag, Store, Upload, UserPlus } from "lucide-react"
 
+import { GoogleIcon } from "@/components/google-icon"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -29,6 +30,32 @@ export default function RegisterPage() {
   const [role, setRole] = React.useState<"user" | "seller">("user")
   const [uploading, setUploading] = React.useState(false)
   const [loading, setLoading] = React.useState(false)
+  const [googleLoading, setGoogleLoading] = React.useState(false)
+
+  async function handleGoogleSignUp() {
+    setGoogleLoading(true)
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+      })
+      if (error) {
+        toast.add({
+          title: "Google sign up failed",
+          description: error.message || "Google OAuth is not configured.",
+          type: "error",
+        })
+        setGoogleLoading(false)
+      }
+    } catch (err) {
+      toast.add({
+        title: "Google sign up error",
+        description: err instanceof Error ? err.message : "Could not continue with Google",
+        type: "error",
+      })
+      setGoogleLoading(false)
+    }
+  }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -213,7 +240,7 @@ export default function RegisterPage() {
 
             <Button
               type="submit"
-              disabled={loading}
+              disabled={loading || googleLoading}
               className="bg-purple-gradient w-full text-white"
             >
               {loading ? (
@@ -224,6 +251,27 @@ export default function RegisterPage() {
               Register
             </Button>
           </form>
+
+          <div className="my-4 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs text-muted-foreground uppercase">or</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            disabled={loading || googleLoading}
+            onClick={handleGoogleSignUp}
+            className="w-full"
+          >
+            {googleLoading ? (
+              <Loader2 className="mr-2 size-4 animate-spin" />
+            ) : (
+              <GoogleIcon className="mr-2 size-4" />
+            )}
+            Continue with Google
+          </Button>
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
