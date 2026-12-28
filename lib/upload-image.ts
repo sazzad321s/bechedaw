@@ -24,3 +24,5 @@ export async function uploadImage(file: File): Promise<string> {
 
   return result.url
 }
+
+export const uploadImageFile = uploadImage

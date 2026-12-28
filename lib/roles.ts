@@ -1,20 +1,25 @@
-export type UserRole = "admin" | "customer"
+export type UserRole = "admin" | "seller" | "user"
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   admin: "Administrator",
-  customer: "Customer",
+  seller: "Seller",
+  user: "Buyer",
 }
 
 export function normalizeRole(role: unknown): UserRole {
-  return role === "admin" ? "admin" : "customer"
+  if (role === "admin") return "admin"
+  if (role === "seller") return "seller"
+  return "user"
 }
 
 export function getDashboardPath(role: UserRole) {
-  return role === "admin" ? "/dashboard/admin" : "/dashboard/customer"
+  if (role === "admin") return "/dashboard/admin"
+  if (role === "seller") return "/dashboard/seller"
+  return "/dashboard/user"
 }
 
 export function getProfilePath(role: UserRole) {
-  return role === "admin"
-    ? "/dashboard/admin/profile"
-    : "/dashboard/customer/profile"
+  if (role === "admin") return "/dashboard/admin/profile"
+  if (role === "seller") return "/dashboard/seller/profile"
+  return "/dashboard/user/profile"
 }

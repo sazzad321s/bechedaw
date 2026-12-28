@@ -3,22 +3,49 @@ import { APIError } from "better-auth/api"
 import { MongoClient, ObjectId } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
-const client = new MongoClient(process.env.BETTER_AUTH_DB_URI as string)
-const db = client.db("beardoo")
+const dbUri = process.env.BETTER_AUTH_DB_URI || "mongodb://127.0.0.1:27017"
+const dbName = process.env.DB_NAME || "bechedaw"
+const client = new MongoClient(dbUri)
+const db = client.db(dbName)
 
 export const BLOCKED_ACCOUNT_MESSAGE =
-  "Your account has been blocked. Please contact Beardoo."
+  "Your account has been suspended. Please contact Bechedaw.com support."
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  secret: process.env.BETTER_AUTH_SECRET || "dev-placeholder-secret-change-in-env",
   user: {
     additionalFields: {
       role: {
-        type: ["customer", "admin"],
+        type: ["user", "seller", "admin"],
         required: false,
-        defaultValue: "customer",
-        input: false,
+        defaultValue: "user",
+        input: true,
         index: true,
+      },
+      sellerStatus: {
+        type: "string",
+        required: false,
+        defaultValue: "",
+        input: false,
+      },
+      businessName: {
+        type: "string",
+        required: false,
+        defaultValue: "",
+        input: true,
+      },
+      businessDescription: {
+        type: "string",
+        required: false,
+        defaultValue: "",
+        input: true,
+      },
+      isBanned: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
       },
       isBlocked: {
         type: "boolean",
@@ -32,18 +59,39 @@ export const auth = betterAuth({
         defaultValue: "",
         input: true,
       },
+      address: {
+        type: "string",
+        required: false,
+        defaultValue: "",
+        input: true,
+      },
     },
   },
   databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          const requestedRole = user.role === "seller" ? "seller" : "user"
+          return {
+            data: {
+              ...user,
+              role: requestedRole,
+              sellerStatus: requestedRole === "seller" ? "pending" : "",
+              isBanned: false,
+              isBlocked: false,
+            },
+          }
+        },
+      },
+    },
     session: {
       create: {
-        // Runs for every sign-in method, including Google.
         before: async (session) => {
           const user = await db.collection("user").findOne({
             _id: new ObjectId(session.userId),
           })
 
-          if (user?.isBlocked) {
+          if (user?.isBanned || user?.isBlocked) {
             throw new APIError("FORBIDDEN", {
               code: "ACCOUNT_BLOCKED",
               message: BLOCKED_ACCOUNT_MESSAGE,
@@ -54,17 +102,21 @@ export const auth = betterAuth({
     },
   },
   onAPIError: {
-    errorURL: "/sign-in",
+    errorURL: "/login",
   },
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 6,
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-    },
-  },
+  socialProviders:
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : undefined,
   database: mongodbAdapter(db, {
     client,
   }),

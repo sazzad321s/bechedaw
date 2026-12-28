@@ -11,14 +11,19 @@ export const getServerSession = cache(async () => {
 })
 
 export async function requireUser() {
-const session = await getServerSession()
+  const session = await getServerSession()
 
   if (!session?.user) {
-    redirect("/sign-in")
+    redirect("/login")
   }
 
-  if (session.user.isBlocked) {
-    redirect("/sign-in?blocked=1")
+  const user = session.user as typeof session.user & {
+    isBanned?: boolean
+    isBlocked?: boolean
+  }
+
+  if (user.isBanned || user.isBlocked) {
+    redirect("/login?blocked=1")
   }
 
   return session
