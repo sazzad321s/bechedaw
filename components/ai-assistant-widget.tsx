@@ -66,7 +66,7 @@ export function AiAssistantWidget() {
   return (
     <div className="fixed right-5 bottom-5 z-50">
       {open ? (
-        <div className="flex h-[500px] w-[350px] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:w-[390px]">
+        <div className="animate-page-enter flex h-[500px] w-[350px] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:w-[390px]">
           <div className="bg-purple-gradient flex items-center justify-between px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <div className="flex size-8 items-center justify-center rounded-lg bg-white/15">
@@ -178,9 +178,9 @@ export function AiAssistantWidget() {
       ) : (
         <Button
           onClick={() => setOpen(true)}
-          className="bg-purple-gradient h-12 gap-2 rounded-full px-5 text-white shadow-lg transition hover:scale-105"
+          className="bg-purple-gradient animate-soft-glow h-12 gap-2 rounded-full px-5 text-white transition-transform duration-300 hover:scale-105 active:scale-95"
         >
-          <Sparkles className="size-4" />
+          <Sparkles className="size-4 animate-pulse" />
           <span className="font-medium">Bechedaw AI</span>
         </Button>
       )}

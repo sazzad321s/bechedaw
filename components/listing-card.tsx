@@ -33,7 +33,7 @@ export function ListingCard({
     "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80"
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
+    <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-purple-500/10">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
         <Image
           src={imageUrl}

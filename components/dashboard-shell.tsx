@@ -190,7 +190,7 @@ export function DashboardShell({
           </DropdownMenu>
         </div>
 
-        <div>{children}</div>
+        <div className="animate-page-enter">{children}</div>
       </div>
     </div>
   )

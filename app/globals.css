@@ -200,3 +200,44 @@
 .animate-orb-drift {
   animation: orbDrift 10s ease-in-out infinite;
 }
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    box-shadow: 0 8px 25px -5px rgba(124, 58, 237, 0.45);
+  }
+  50% {
+    box-shadow: 0 12px 32px -4px rgba(168, 85, 247, 0.7);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-glow {
+  animation: softGlow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-orb-drift,
+  .animate-page-enter,
+  .animate-soft-glow {
+    animation: none !important;
+  }
+}

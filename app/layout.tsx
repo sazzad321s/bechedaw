@@ -49,7 +49,7 @@ export default function RootLayout({
       <body className="flex min-h-svh flex-col">
         <ThemeProvider>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="animate-page-enter flex-1">{children}</main>
           <SiteFooter />
           <AiAssistantWidget />
           <Toaster />

@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 
 import { ListingCard } from "@/components/listing-card"
+import { Reveal } from "@/components/motion-reveal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -330,6 +331,7 @@ export default function HomePage() {
       </section>
 
       {/* Popular Categories */}
+      <Reveal>
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
@@ -401,8 +403,10 @@ export default function HomePage() {
           </div>
         )}
       </section>
+      </Reveal>
 
       {/* Featured Listings */}
+      <Reveal delayMs={80}>
       <section className="border-y bg-muted/30 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-end justify-between gap-4">
@@ -454,8 +458,10 @@ export default function HomePage() {
           )}
         </div>
       </section>
+      </Reveal>
 
       {/* How It Works */}
+      <Reveal delayMs={80}>
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold tracking-wider text-primary uppercase">
@@ -486,8 +492,10 @@ export default function HomePage() {
           })}
         </div>
       </section>
+      </Reveal>
 
       {/* Why Choose Bechedaw */}
+      <Reveal delayMs={80}>
       <section className="border-t bg-muted/30 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
@@ -518,7 +526,7 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="bg-purple-gradient mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl p-8 text-white shadow-xl sm:flex-row sm:p-10">
+          <div className="bg-purple-gradient animate-soft-glow mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl p-8 text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5 sm:flex-row sm:p-10">
             <div className="space-y-2 text-center sm:text-left">
               <h3 className="font-display text-2xl font-bold">
                 Have items ready to sell in your community?
@@ -537,6 +545,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   )
 }
