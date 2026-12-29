@@ -4,7 +4,9 @@ import * as React from "react"
 import { Suspense } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Loader2, LogIn, ShoppingBag } from "lucide-react"
+import { Loader2, LogIn } from "lucide-react"
+
+import { BechedawLogo } from "@/components/bechedaw-logo"
 
 import { GoogleIcon } from "@/components/google-icon"
 import { Button } from "@/components/ui/button"
@@ -85,9 +87,7 @@ function LoginForm() {
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14">
       <div className="mb-6 flex flex-col items-center text-center">
-        <div className="bg-purple-gradient mb-3 flex size-12 items-center justify-center rounded-2xl text-white shadow-md">
-          <ShoppingBag className="size-6" />
-        </div>
+        <BechedawLogo className="mb-3 size-12 shadow-md" />
         <h1 className="font-display text-2xl font-bold">Sign in to Bechedaw.com</h1>
         <p className="text-sm text-muted-foreground">
           Access your buyer, seller, or admin dashboard

@@ -164,31 +164,31 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b bg-gradient-to-br from-violet-950 via-purple-900 to-indigo-950 text-white">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-fuchsia-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 size-96 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="animate-orb-drift pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-fuchsia-500/25 blur-3xl" />
+        <div className="animate-orb-drift pointer-events-none absolute -bottom-24 -left-24 size-96 rounded-full bg-indigo-500/25 blur-3xl [animation-delay:2.5s]" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="space-y-6">
-            <Badge className="border-white/20 bg-white/10 text-purple-100 backdrop-blur-sm">
-              <Sparkles className="mr-1.5 size-3.5" />
+            <Badge className="animate-fade-up border-white/20 bg-white/10 text-purple-100 backdrop-blur-sm">
+              <Sparkles className="mr-1.5 size-3.5 animate-pulse" />
               Bangladesh&apos;s Trusted Community Marketplace
             </Badge>
-            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="animate-fade-up-delay-1 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Buy &amp; Sell Smarter on{" "}
               <span className="bg-gradient-to-r from-purple-200 via-fuchsia-200 to-indigo-200 bg-clip-text text-transparent">
                 Bechedaw.com
               </span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-purple-100/85 sm:text-lg">
+            <p className="animate-fade-up-delay-2 max-w-xl text-base leading-relaxed text-purple-100/85 sm:text-lg">
               Discover verified pre-owned electronics, furniture, books, and fashion from real
               people in your city—backed by admin moderation, Stripe checkout, and our AI
               shopping assistant.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="animate-fade-up-delay-3 flex flex-wrap gap-3 pt-2">
               <Link href="/listings">
                 <Button
                   size="lg"
-                  className="bg-white font-semibold text-purple-950 hover:bg-purple-50"
+                  className="bg-white font-semibold text-purple-950 transition-transform hover:scale-[1.02] hover:bg-purple-50"
                 >
                   Explore Listings
                   <ArrowRight className="ml-2 size-4" />
@@ -198,7 +198,7 @@ export default function HomePage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+                  className="border-white/30 bg-white/10 text-white transition-transform hover:scale-[1.02] hover:bg-white/20"
                 >
                   Start Selling
                 </Button>
@@ -206,7 +206,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg">
+          <div className="animate-float-slow relative mx-auto w-full max-w-lg">
             <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image
@@ -214,19 +214,19 @@ export default function HomePage() {
                   alt="Bechedaw.com community marketplace"
                   fill
                   priority
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs text-purple-100">
-                <div className="rounded-xl bg-white/10 p-2.5">
+                <div className="rounded-xl bg-white/10 p-2.5 transition-transform hover:-translate-y-0.5 hover:bg-white/15">
                   <p className="font-bold text-white">Verified</p>
                   <p className="text-[11px] text-purple-200">NID Sellers</p>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2.5">
+                <div className="rounded-xl bg-white/10 p-2.5 transition-transform hover:-translate-y-0.5 hover:bg-white/15">
                   <p className="font-bold text-white">Stripe</p>
                   <p className="text-[11px] text-purple-200">Secure Pay</p>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2.5">
+                <div className="rounded-xl bg-white/10 p-2.5 transition-transform hover:-translate-y-0.5 hover:bg-white/15">
                   <p className="font-bold text-white">Gemini AI</p>
                   <p className="text-[11px] text-purple-200">Smart Search</p>
                 </div>

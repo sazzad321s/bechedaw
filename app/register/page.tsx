@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Loader2, ShoppingBag, Store, Upload, UserPlus } from "lucide-react"
 
+import { BechedawLogo } from "@/components/bechedaw-logo"
 import { GoogleIcon } from "@/components/google-icon"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -127,9 +128,7 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto flex max-w-lg flex-col justify-center px-4 py-12">
       <div className="mb-6 flex flex-col items-center text-center">
-        <div className="bg-purple-gradient mb-3 flex size-12 items-center justify-center rounded-2xl text-white shadow-md">
-          <ShoppingBag className="size-6" />
-        </div>
+        <BechedawLogo className="mb-3 size-12 shadow-md" />
         <h1 className="font-display text-2xl font-bold">Join Bechedaw.com</h1>
         <p className="text-sm text-muted-foreground">
           Create your account to buy or sell in your community

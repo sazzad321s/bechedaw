@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Mail, MapPin, Phone, ShoppingBag } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
+
+import { BechedawLogo } from "@/components/bechedaw-logo"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -28,9 +30,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="bg-purple-gradient flex size-9 items-center justify-center rounded-xl text-white">
-                <ShoppingBag className="size-5" />
-              </div>
+              <BechedawLogo className="size-9" />
               <span className="font-display text-xl font-bold">
                 Bechedaw<span className="text-purple-gradient">.com</span>
               </span>
