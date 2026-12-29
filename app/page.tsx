@@ -7,6 +7,8 @@ import {
   ArrowRight,
   Bot,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   CreditCard,
   Layers,
   MessageSquareHeart,
@@ -31,6 +33,33 @@ import {
   removeFromWishlist,
 } from "@/lib/api/marketplace"
 import type { Category, Listing } from "@/types/marketplace"
+
+const BANNER_SLIDES = [
+  {
+    src: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&q=85",
+    alt: "Premium laptops and electronics on Bechedaw.com",
+    tag: "Trending Tech",
+    caption: "Verified Laptops & Smartphones",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=85",
+    alt: "Luxury watches and lifestyle accessories",
+    tag: "Lifestyle Deals",
+    caption: "Authentic Watches & Fashion",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1200&q=85",
+    alt: "Studio wireless headphones and audio gear",
+    tag: "Top Audio",
+    caption: "Inspected Headphones & Audio",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&q=85",
+    alt: "Professional cameras and creator equipment",
+    tag: "Creator Gear",
+    caption: "Cameras & Lenses at Great Prices",
+  },
+]
 
 const HOW_IT_WORKS = [
   {
@@ -93,6 +122,14 @@ export default function HomePage() {
   const [categories, setCategories] = React.useState<Category[]>([])
   const [wishlistIds, setWishlistIds] = React.useState<Set<string>>(new Set())
   const [loading, setLoading] = React.useState(true)
+  const [activeSlide, setActiveSlide] = React.useState(0)
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % BANNER_SLIDES.length)
+    }, 4000)
+    return () => clearInterval(timer)
+  }, [])
 
   React.useEffect(() => {
     let active = true
@@ -208,14 +245,70 @@ export default function HomePage() {
 
           <div className="animate-float-slow relative mx-auto w-full max-w-lg">
             <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                <Image
-                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"
-                  alt="Bechedaw.com community marketplace"
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                />
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-violet-950/60">
+                <div
+                  className="flex h-full transition-transform duration-700 ease-out"
+                  style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+                >
+                  {BANNER_SLIDES.map((slide) => (
+                    <div key={slide.src} className="relative h-full w-full shrink-0">
+                      <Image
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 512px"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-violet-950/85 via-transparent to-transparent" />
+                      <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-2">
+                        <div>
+                          <span className="inline-block rounded-full bg-purple-500/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
+                            {slide.tag}
+                          </span>
+                          <p className="mt-1 text-sm font-semibold text-white drop-shadow">
+                            {slide.caption}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Previous slide"
+                  onClick={() =>
+                    setActiveSlide(
+                      (prev) => (prev - 1 + BANNER_SLIDES.length) % BANNER_SLIDES.length
+                    )
+                  }
+                  className="absolute top-1/2 left-2.5 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/65"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next slide"
+                  onClick={() => setActiveSlide((prev) => (prev + 1) % BANNER_SLIDES.length)}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 hover:bg-black/65"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+
+                <div className="absolute right-4 bottom-4 flex gap-1.5">
+                  {BANNER_SLIDES.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Go to slide ${idx + 1}`}
+                      onClick={() => setActiveSlide(idx)}
+                      className={`h-1.5 rounded-full transition-all ${
+                        activeSlide === idx ? "w-5 bg-white" : "w-1.5 bg-white/45"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs text-purple-100">
                 <div className="rounded-xl bg-white/10 p-2.5 transition-transform hover:-translate-y-0.5 hover:bg-white/15">
