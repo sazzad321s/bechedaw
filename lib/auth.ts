@@ -11,8 +11,12 @@ const db = client.db(dbName)
 export const BLOCKED_ACCOUNT_MESSAGE =
   "Your account has been suspended. Please contact Bechedaw.com support."
 
+const cleanAuthUrl =
+  process.env.BETTER_AUTH_URL?.split("#")[0].trim() || "http://localhost:3000"
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
+  baseURL: cleanAuthUrl,
+  trustedOrigins: [cleanAuthUrl, "http://localhost:3000", "http://127.0.0.1:3000"],
   secret: process.env.BETTER_AUTH_SECRET || "dev-placeholder-secret-change-in-env",
   user: {
     additionalFields: {
