@@ -1,10 +1,11 @@
 import { headers } from "next/headers"
 
-import { auth } from "@/lib/auth"
+import { getAuth } from "@/lib/auth"
 import { signJwt } from "@/lib/jwt"
 
 /** Returns a fresh JWT for the signed-in user, or 401 when there is no session. */
 export async function GET() {
+  const auth = await getAuth()
   const session = await auth.api.getSession({ headers: await headers() })
 
   if (!session?.user) {
