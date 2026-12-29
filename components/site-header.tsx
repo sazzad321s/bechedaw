@@ -147,7 +147,7 @@ export function SiteHeader() {
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => router.push(getDashboardPath(role))}>
+                <DropdownMenuItem onClick={() => router.push("/dashboard")}>
                   <LayoutDashboard className="mr-2 size-4" />
                   Dashboard
                 </DropdownMenuItem>
