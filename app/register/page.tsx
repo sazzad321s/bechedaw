@@ -39,7 +39,10 @@ export default function RegisterPage() {
       document.cookie = `bechedaw_signup_role=${role}; path=/; max-age=600; SameSite=Lax`
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: role === "seller" ? "/dashboard/seller" : "/dashboard/user",
+        callbackURL:
+          role === "seller"
+            ? "/dashboard/seller?onboarding=google-seller"
+            : "/dashboard/user",
       })
       if (error) {
         toast.add({
@@ -113,8 +116,7 @@ export default function RegisterPage() {
             : "Welcome to Bechedaw.com!",
         type: "success",
       })
-      router.push(role === "seller" ? "/dashboard/seller" : "/dashboard/user")
-      router.refresh()
+      window.location.assign(role === "seller" ? "/dashboard/seller" : "/dashboard/user")
     } catch (err) {
       toast.add({
         title: "Registration error",

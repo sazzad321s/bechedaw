@@ -1,7 +1,8 @@
+import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
+import { MongoClient, ObjectId } from "mongodb"
 import {
   LayoutDashboard,
-  Package,
   PlusCircle,
   ShoppingBag,
   Store,
@@ -36,7 +37,26 @@ export default async function SellerDashboardLayout({
   children: React.ReactNode
 }) {
   const session = await requireUser()
-  const role = normalizeRole(session.user.role)
+  let role = normalizeRole(session.user.role)
+
+  if (role === "user") {
+    const cookieStore = await cookies()
+    const signupRole = cookieStore.get("bechedaw_signup_role")?.value
+    if (signupRole === "seller" && process.env.BETTER_AUTH_DB_URI) {
+      const client = new MongoClient(process.env.BETTER_AUTH_DB_URI)
+      try {
+        await client.connect()
+        const db = client.db(process.env.DB_NAME || "bechedaw")
+        await db.collection("user").updateOne(
+          { _id: new ObjectId(session.user.id), role: { $in: ["user", "customer"] } },
+          { $set: { role: "seller", sellerStatus: "pending", updatedAt: new Date() } }
+        )
+        role = "seller"
+      } finally {
+        await client.close()
+      }
+    }
+  }
 
   if (role !== "seller" && role !== "admin") {
     redirect("/unauthorized")

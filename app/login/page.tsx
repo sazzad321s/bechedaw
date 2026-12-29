@@ -71,8 +71,7 @@ function LoginForm() {
       }
 
       toast.add({ title: "Welcome back!", type: "success" })
-      router.push(redirectTo)
-      router.refresh()
+      window.location.assign(redirectTo)
     } catch (err) {
       toast.add({
         title: "Sign in error",

@@ -345,6 +345,17 @@ export async function adminPromoteUserToSeller(id: string): Promise<UserProfile>
   return (await parseApiResponse<UserProfile>(res)).data
 }
 
+export async function adminUpdateSellerStatus(
+  id: string,
+  status: "approved" | "rejected" | "pending"
+): Promise<UserProfile> {
+  const res = await apiFetch(`/api/users/${id}/seller-status`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  })
+  return (await parseApiResponse<UserProfile>(res)).data
+}
+
 // Seller Applications
 export async function submitSellerApplication(payload: {
   businessName: string
