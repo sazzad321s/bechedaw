@@ -36,9 +36,10 @@ export default function RegisterPage() {
   async function handleGoogleSignUp() {
     setGoogleLoading(true)
     try {
+      document.cookie = `bechedaw_signup_role=${role}; path=/; max-age=600; SameSite=Lax`
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard",
+        callbackURL: role === "seller" ? "/dashboard/seller" : "/dashboard/user",
       })
       if (error) {
         toast.add({
